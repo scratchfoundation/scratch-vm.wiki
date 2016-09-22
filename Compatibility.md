@@ -3,4 +3,5 @@ In Scratch 2.0 if you `set [var] to [var + 1]` and the variable contains a strin
 
 ## Consistency in rounding methods for list indexes
 "delete [i] from [list]" now uses `Math.floor` rather than `Math.round`
-https://github.com/LLK/scratch-vm/issues/202
+
+Reference: https://github.com/LLK/scratch-vm/issues/202
