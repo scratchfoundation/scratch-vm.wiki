@@ -1,4 +1,3 @@
-# Confirmed
 ### Consistent type coercion when modifying variables
 In Scratch 2.0 if you `set [var] to [var + 1]` and the variable contains a string, you get `1`. If you `change [var] by [1]` when the variable contains a string, you get `NaN`. In 3.0 both now have the same behavior and return `1`.
 
@@ -15,9 +14,6 @@ Unlike Scratch 2.0, the "touching []" boolean reporter will no longer return `tr
 
 Reference: https://github.com/LLK/scratch-vm/issues/377
 
----
-
-# Pending
 ### Consistent direction for "whirl" graphic effect
 Scratch 2.0 has two stage modes: 2D and 3D. The "whirl" graphic effect is applied inconsistently between these two modes (clockwise in 2D and counter-clockwise in 3D). Because most users see the 3D stage when using Scratch 2.0 and Scratch 3.0 always uses WebGL for rendering, we have decided to normalize to counter-clockwise application of the "whirl" effect.
 
