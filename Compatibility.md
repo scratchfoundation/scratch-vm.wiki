@@ -11,7 +11,7 @@ Reference: https://github.com/LLK/scratch-vm/issues/202
 All keys are captured by Scratch 2.0 when it has focus, so if you use browser keyboard shortcuts e.g. `Cmd`-`Opt`-`J`, the browser does not respond to them. In 3.0, special keys are allowed to propagate so the browser keyboard shortcuts work while Scratch has focus. Scratch 3.0 will continue to register these keys, so `when any key pressed` blocks will trigger at the same time as the browser shortcut activates.
 
 ### Touching sprite works with self
-Unlike Scratch 2.0, the "touching []" boolean reporter will no longer return `true` at all times if the reporter argument is set to itself. Instead it will return false unless the "parent" sprite is touching a clone of itself.
+Unlike Scratch 2.0, the "touching []" boolean reporter will no longer return `true` at all times if the reporter argument is set to itself. Instead it will return false unless the rendered target is touching another instance of itself.
 
 Reference: https://github.com/LLK/scratch-vm/issues/377
 
