@@ -97,4 +97,99 @@ Blockly.Blocks.someBlocks_myReporter = {
 
 # Proposal
 
-We should do something cool.
+We can extend the current Scratch 3.0 implementation with metadata similar to the extension descriptor from Scratch 2.0 extensions, resulting in a self-contained block package.
+
+Goals to keep in mind:
+- It should be possible to run the blocks in a worker.
+- It should be possible to translate the blocks' text.
+- We may want to use the [ICU message format](http://userguide.icu-project.org/formatparse/messages#TOC-MessageFormat) for a few reasons:
+  a. Some parts of Scratch are starting to use `react-intl`, which uses the ICU message format.
+  b. The format used by Scratch 2.0 blocks doesn't support rearranging arguments as needed by target grammar.
+  c. The ICU message format is very flexible and likely supports everything we need.
+
+## Annotated example
+
+Note that although some parts of the value returned by `getInfo()` are not JSON-compatible, attempting to transfer the extension info through a JSON-only channel would still result in a usable description of the extension sufficient for project execution and filling in the 
+
+```js
+class SomeBlocks {
+    constructor (runtimeProxy) {
+        /**
+         * A proxy to communicate with the Scratch 3.0 runtime across a worker boundary.
+         * @type {Runtime}
+         */
+        this.runtime = runtimeProxy;
+    }
+
+    /**
+     * @return {object} This extension's metadata.
+     */
+    getInfo () {
+        return {
+            // Required: the machine-readable name of this extension. Will be used as the extension's namespace.
+            id: 'someBlocks',
+
+            // Optional: the human-readable name of this extension. If not present, use the ID.
+            name: 'Some Blocks',
+
+            // Required: the list of blocks implemented by this extension, in the order intended for display.
+            blocks: [
+                {
+                    // Required: the machine-readable name of this operation. This will appear in project JSON.
+                    opcode: 'myReporter', // automatically transformed to 'someBlocks.myReporter'
+
+                    // Required: the human-readable text on this block, in ICU message format.
+                    // Note that '{MY_ARG,string}' tells the extension system the name and type of this argument.
+                    // If the type is found in the `menus` object below, then this is a menu.
+                    // TODO: how should we supply default argument values?
+                    text: 'give {MY_ARG,string} to my reporter',
+
+                    // Required: the function implementing this block.
+                    func: this.myReporter,
+
+                    // Optional: list of target types for which this block should appear.
+                    // If absent, assume it applies to all builtin targets (that is, `['sprite', 'stage']`)
+                    filter: ['someBlocks.wedo2', 'sprite', 'stage']
+                }
+            ],
+
+            // Optional: if any of this extension's blocks need custom menus, define them here.
+            menus: {
+                // Required: an identifier for this menu, unique within this extension.
+                menuA: [
+                    // Static menu: list items which should appear in the menu.
+                    {
+                        // Required: the value of the menu item when it is chosen. Used as `text` if `text` is absent.
+                        value: 'itemId1',
+
+                        // Optional: the human-readable label for this item, in ICU message format.
+                        text: 'Item One'
+                    },
+
+                    // The simplest form of a list item is a string which will be used as both value and text.
+                    'itemId2'
+                ],
+
+                // Dynamic menu: returns an array as above. Called each time the menu is opened.
+                menuB: this.getItemsForMenuB
+            },
+
+            // Optional: if this extension provides one or more new target type(s), list it/them here.
+            targetTypes: [
+                'wedo2', // automatically transformed to 'someBlocks.wedo2'
+                'speech' // automatically transformed to 'someBlocks.speech'
+            ]
+        };
+    }
+
+    /**
+     * Implement myReporter.
+     * @param {object} args - the block's arguments.
+     * @property {string} MY_ARG - the string value of the argument.
+     * @returns {string} a string which includes the block argument value.
+     */
+    myReporter (args) {
+        return `${args.MY_ARG} is my argument`;
+    }
+}
+```
