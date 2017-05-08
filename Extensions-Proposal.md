@@ -103,9 +103,9 @@ Goals to keep in mind:
 - It should be possible to run the blocks in a worker.
 - It should be possible to translate the blocks' text.
 - We may want to use the [ICU message format](http://userguide.icu-project.org/formatparse/messages#TOC-MessageFormat) for a few reasons:
-  a. Some parts of Scratch are starting to use `react-intl`, which uses the ICU message format.
-  b. The format used by Scratch 2.0 blocks doesn't support rearranging arguments as needed by target grammar.
-  c. The ICU message format is very flexible and likely supports everything we need.
+  1. The format used by Scratch 2.0 blocks doesn't support rearranging arguments as needed by target grammar.
+  2. The ICU message format is very flexible and likely supports everything we need.
+  3. Some parts of Scratch are starting to use `react-intl`, which uses the ICU message format.
 
 ## Annotated example
 
