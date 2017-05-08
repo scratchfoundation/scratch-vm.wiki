@@ -126,21 +126,26 @@ class SomeBlocks {
      */
     getInfo () {
         return {
-            // Required: the machine-readable name of this extension. Will be used as the extension's namespace.
+            // Required: the machine-readable name of this extension.
+            // Will be used as the extension's namespace.
             id: 'someBlocks',
 
-            // Optional: the human-readable name of this extension. If not present, use the ID.
+            // Optional: the human-readable name of this extension.
+            // If not present, use the ID.
             name: 'Some Blocks',
 
-            // Required: the list of blocks implemented by this extension, in the order intended for display.
+            // Required: the list of blocks implemented by this extension,
+            // in the order intended for display.
             blocks: [
                 {
-                    // Required: the machine-readable name of this operation. This will appear in project JSON.
-                    opcode: 'myReporter', // automatically transformed to 'someBlocks.myReporter'
+                    // Required: the machine-readable name of this operation.
+                    // This will appear in project JSON.
+                    opcode: 'myReporter', // becomes 'someBlocks.myReporter'
 
-                    // Required: the human-readable text on this block, in ICU message format.
-                    // Note that '{MY_ARG,string}' tells the extension system the name and type of this argument.
-                    // If the type is found in the `menus` object below, then this is a menu.
+                    // Required: the human-readable text on this block, in ICU message
+                    // format. Note that '{MY_ARG,string}' tells the extension system the
+                    // name and type of this argument. If the type is found in the `menus`
+                    // object below, then this is a menu.
                     // TODO: how should we supply default argument values?
                     text: 'give {MY_ARG,string} to my reporter',
 
@@ -148,33 +153,37 @@ class SomeBlocks {
                     func: this.myReporter,
 
                     // Optional: list of target types for which this block should appear.
-                    // If absent, assume it applies to all builtin targets (that is, `['sprite', 'stage']`)
+                    // If absent, assume it applies to all builtin targets -- that is:
+                    // ['sprite', 'stage']
                     filter: ['someBlocks.wedo2', 'sprite', 'stage']
                 }
             ],
 
-            // Optional: if any of this extension's blocks need custom menus, define them here.
+            // Optional: define extension-specific menus here.
             menus: {
                 // Required: an identifier for this menu, unique within this extension.
                 menuA: [
                     // Static menu: list items which should appear in the menu.
                     {
-                        // Required: the value of the menu item when it is chosen. Used as `text` if `text` is absent.
+                        // Required: the value of the menu item when it is chosen.
                         value: 'itemId1',
 
-                        // Optional: the human-readable label for this item, in ICU message format.
+                        // Optional: the human-readable label for this item, in ICU format.
+                        // Use `value` as the text if this is absent. 
                         text: 'Item One'
                     },
 
-                    // The simplest form of a list item is a string which will be used as both value and text.
+                    // The simplest form of a list item is a string which will be used as
+                    // both value and text.
                     'itemId2'
                 ],
 
-                // Dynamic menu: returns an array as above. Called each time the menu is opened.
+                // Dynamic menu: returns an array as above.
+                // Called each time the menu is opened.
                 menuB: this.getItemsForMenuB
             },
 
-            // Optional: if this extension provides one or more new target type(s), list it/them here.
+            // Optional: list new target type(s) provided by this extension.
             targetTypes: [
                 'wedo2', // automatically transformed to 'someBlocks.wedo2'
                 'speech' // automatically transformed to 'someBlocks.speech'
