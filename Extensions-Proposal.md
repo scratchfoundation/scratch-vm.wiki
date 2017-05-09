@@ -155,8 +155,13 @@ class SomeBlocks {
                     // format. Note that '{MY_ARG,string}' tells the extension system the
                     // name and type of this argument. If the type is found in the `menus`
                     // object below, then this is a menu.
-                    // TODO: how should we supply default argument values?
                     text: 'give {MY_ARG,string} to my reporter',
+
+                    // Optional: each argument may specify a default value.
+                    // If absent, the default is a blank/empty field.
+                    defaults: {
+                        MY_ARG: 'some string'
+                    }
 
                     // Required: the function implementing this block.
                     func: this.myReporter,
