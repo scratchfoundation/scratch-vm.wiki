@@ -162,7 +162,9 @@ class SomeBlocks {
                     // slight change to the current model for control flow blocks, and is
                     // also compatible with returning true/false for an "if" or "repeat"
                     // block.
-                    // TODO: would Blockly-like nextStatement, previousStatement, output
+                    // TODO: Consider Blockly-like nextStatement, previousStatement, and
+                    // output attributes as an alternative. Those are more flexible, but
+                    // allow bad combinations.
                     blockType: 'reporter',
 
                     // Required for conditional blocks, ignored for others: the number of
@@ -175,6 +177,12 @@ class SomeBlocks {
                     // Optional, default false: whether or not this block ends a stack.
                     // The "forever" and "stop all" blocks would specify true here.
                     terminal: true,
+
+                    // Optional, default false: whether or not to block all threads while
+                    // this block is busy. This is for things like the "touching color"
+                    // block in compatibility mode, and is only needed if the VM runs in a
+                    // worker. We might even consider omitting it from extension docs...
+                    blockAllThreads: false,
 
                     // Required: the human-readable text on this block, as a map from IETF
                     // language tags to strings in ICU message format. Note that
