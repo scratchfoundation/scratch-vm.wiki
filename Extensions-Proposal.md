@@ -178,6 +178,7 @@ class SomeBlocks {
                     filter: ['someBlocks.wedo2', 'sprite', 'stage']
                 },
                 {
+                    // Another block...
                 }
             ],
 
