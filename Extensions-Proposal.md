@@ -151,11 +151,17 @@ class SomeBlocks {
                     // This will appear in project JSON.
                     opcode: 'myReporter', // becomes 'someBlocks.myReporter'
 
-                    // Required: the human-readable text on this block, in ICU message
-                    // format. Note that '{MY_ARG,string}' tells the extension system the
-                    // name and type of this argument. If the type is found in the `menus`
-                    // object below, then this is a menu.
-                    text: 'give {MY_ARG,string} to my reporter',
+                    // Required: the human-readable text on this block, as a map from IETF
+                    // language tags to strings in ICU message format. Note that
+                    // '{MY_ARG,string}' tells the extension system the name and type of
+                    // this argument. If the type is found in the `menus` object below,
+                    // then this is a menu. If the extension only supplies one language,
+                    // this may be a single string instead of a map.
+                    // I make no claims about the correctness of my German grammar...
+                    text: {
+                        'en-US': 'give {MY_ARG,string} to my reporter',
+                        'de-DE': 'Gib {MY_ARG,string} zu meinem Reporter'
+                    }
 
                     // Optional: each argument may specify a default value.
                     // If absent, the default is a blank/empty field.
@@ -170,6 +176,8 @@ class SomeBlocks {
                     // If absent, assume it applies to all builtin targets -- that is:
                     // ['sprite', 'stage']
                     filter: ['someBlocks.wedo2', 'sprite', 'stage']
+                },
+                {
                 }
             ],
 
