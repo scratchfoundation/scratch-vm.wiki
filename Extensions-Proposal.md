@@ -151,6 +151,31 @@ class SomeBlocks {
                     // This will appear in project JSON.
                     opcode: 'myReporter', // becomes 'someBlocks.myReporter'
 
+                    // Required: the kind of block we're defining, from a predefined list:
+                    // 'command' - a normal command block, like "move {} steps"
+                    // 'reporter' - returns a value, like "direction"
+                    // 'hat' - starts a stack if its value is truthy
+                    // 'conditional' - control flow, like "if {}" or "repeat {}"
+                    // A 'conditional' block may return the one-based index of a branch
+                    // to run, or it may return zero/falsy to run no branch. Each time a
+                    // child branch finishes, the block is called again. This is only a
+                    // slight change to the current model for control flow blocks, and is
+                    // also compatible with returning true/false for an "if" or "repeat"
+                    // block.
+                    // TODO: would Blockly-like nextStatement, previousStatement, output
+                    blockType: 'reporter',
+
+                    // Required for conditional blocks, ignored for others: the number of
+                    // child branches this block controls. An "if" or "repeat" block would
+                    // specify a branch count of 1; an "if-else" block would specify a
+                    // branch count of 2.
+                    // TODO: should we support dynamic branch count for "switch"-likes?
+                    branchCount: 0,
+
+                    // Optional, default false: whether or not this block ends a stack.
+                    // The "forever" and "stop all" blocks would specify true here.
+                    terminal: true,
+
                     // Required: the human-readable text on this block, as a map from IETF
                     // language tags to strings in ICU message format. Note that
                     // '{MY_ARG,string}' tells the extension system the name and type of
