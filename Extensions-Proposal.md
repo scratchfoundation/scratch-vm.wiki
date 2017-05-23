@@ -109,7 +109,7 @@ Goals to keep in mind:
 
 ## Annotated example
 
-Note that although some parts of the value returned by `getInfo()` are not JSON-compatible, attempting to transfer the extension info through a JSON-only channel would still result in a usable description of the extension sufficient for project execution and filling in the 
+Note that although some parts of the value returned by `getInfo()` are not JSON-compatible, attempting to transfer the extension info through a JSON-only channel would still result in a usable description of the extension sufficient for project execution and filling in the block palette / toolbox.
 
 ```js
 class SomeBlocks {
@@ -154,6 +154,7 @@ class SomeBlocks {
                     // Required: the kind of block we're defining, from a predefined list:
                     // 'command' - a normal command block, like "move {} steps"
                     // 'reporter' - returns a value, like "direction"
+                    // 'Boolean' - same as 'reporter' but returns a Boolean value
                     // 'hat' - starts a stack if its value is truthy
                     // 'conditional' - control flow, like "if {}" or "repeat {}"
                     // A 'conditional' block may return the one-based index of a branch
