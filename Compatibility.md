@@ -19,5 +19,5 @@ Scratch 2.0 has two stage modes: 2D and 3D. The "whirl" graphic effect is applie
 
 Reference: https://github.com/LLK/scratch-render/issues/22
 
-### Variable monitors always on top
+### Variable monitors always on top of stage
 Scratch 2.0 allows for sprites to occlude monitors as they are treated as part of stage rendering. In Scratch 3.0 monitors are rendered as part of the overall user interface and are independent of the stage. Because of this, sprites can no longer be rendered on top of monitors.
