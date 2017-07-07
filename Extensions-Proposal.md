@@ -130,9 +130,21 @@ class SomeBlocks {
             // Will be used as the extension's namespace.
             id: 'someBlocks',
 
-            // Optional: the human-readable name of this extension.
-            // If not present, use the ID.
-            name: 'Some Blocks',
+            // Optional: the human-readable name of this extension as string.
+            // This and any other string to be displayed in the Scratch UI may either be
+            // a string or a call to `intlDefineMessage`; a plain string will not be
+            // translated whereas a call to `intlDefineMessage` will connect the string
+            // to the translation map (see below). The `intlDefineMessage` call is
+            // similar to `defineMessages` from `react-intl` in form, but will actually
+            // call some extension support code to do its magic. For example, we will
+            // internally namespace the messages such that two extensions could have
+            // messages with the same ID without colliding.
+            // See also: https://github.com/yahoo/react-intl/wiki/API#definemessages
+            name: intlDefineMessage({
+                id: 'extensionName',
+                defaultMessage: 'Some Blocks',
+                translationHint: 'Extension name'
+            }),
 
             // Optional: URI for an icon for this extension. Data URI OK.
             // If not present, use a generic icon.
@@ -185,23 +197,42 @@ class SomeBlocks {
                     // worker. We might even consider omitting it from extension docs...
                     blockAllThreads: false,
 
-                    // Required: the human-readable text on this block, as a map from IETF
-                    // language tags to strings in ICU message format. Note that
-                    // '{MY_ARG,string}' tells the extension system the name and type of
-                    // this argument. If the type is found in the `menus` object below,
-                    // then this is a menu. If the extension only supplies one language,
-                    // this may be a single string instead of a map.
-                    // I make no claims about the correctness of my German grammar...
-                    text: {
-                        'en-US': 'give {MY_ARG,string} to my reporter',
-                        'de-DE': 'Gib {MY_ARG,string} zu meinem Reporter'
-                    }
+                    // Required: the human-readable text on this block, including argument
+                    // placeholders. Argument placeholders should be in [MACRO_CASE] and
+                    // must be [ENCLOSED_WITHIN_SQUARE_BRACKETS].
+                    text: intlDefineMessage({
+                        id: 'myReporter',
+                        defaultMessage: 'letter [LETTER_NUM] of [TEXT]',
+                        translationHint: 'Label on the "myReporter" block'
+                    }),
 
-                    // Optional: each argument may specify a default value.
-                    // If absent, the default is a blank/empty field.
-                    defaults: {
-                        MY_ARG: 'some string'
-                    }
+                    // Required: describe each argument.
+                    // Note that this is an array: the order of arguments will be used
+                    arguments: {
+                        // Required: the ID of the argument, which will be the name in the
+                        // args object passed to the implementation function.
+                        LETTER_NUM: {
+                            // Required: type of the argument / shape of the block input
+                            type: 'number',
+
+                            // Optional: the default value of the argument
+                            default: 1
+                        },
+
+                        // Required: the ID of the argument, which will be the name in the
+                        // args object passed to the implementation function.
+                        TEXT: {
+                            // Required: type of the argument / shape of the block input
+                            type: 'string',
+
+                            // Optional: the default value of the argument
+                            default: intlDefineMessage({
+                                id: 'myReporter.TEXT_default',
+                                defaultMessage: 'text',
+                                translationHint: 'Default for "TEXT" argument of "myReporter"'
+                            })
+                        }
+                    },
 
                     // Required: the function implementing this block.
                     func: this.myReporter,
@@ -225,9 +256,13 @@ class SomeBlocks {
                         // Required: the value of the menu item when it is chosen.
                         value: 'itemId1',
 
-                        // Optional: the human-readable label for this item, in ICU format.
-                        // Use `value` as the text if this is absent. 
-                        text: 'Item One'
+                        // Optional: the human-readable label for this item.
+                        // Use `value` as the text if this is absent.
+                        text: intlDefineMessage({
+                            id: 'menuA_item1',
+                            defaultMessage: 'Item One',
+                            translationHint: 'Label for item 1 of menu A'
+                        }),
                     },
 
                     // The simplest form of a list item is a string which will be used as
@@ -238,6 +273,25 @@ class SomeBlocks {
                 // Dynamic menu: returns an array as above.
                 // Called each time the menu is opened.
                 menuB: this.getItemsForMenuB
+            },
+
+            // Optional: translations
+            translation_map: {
+                'de' : {
+                    'extensionName' : 'Einige Blöcke',
+                    'myReporter' : 'Buchstabe [LETTER_NUM] von [TEXT]',
+                    'myReporter.TEXT_default' : 'Text',
+                    'menuA_item1' : 'Artikel eins',
+
+                    // Dynamic menus can be translated too
+                    'menuB_example' : 'Beispiel',
+
+                    // This message contains ICU placeholders (see `myReporter()` below)
+                    'myReporter.result': 'Buchstabe {LETTER_NUM} von {TEXT} ist {LETTER}.'
+                },
+                'it' : {
+                    ...
+                }
             },
 
             // Optional: list new target type(s) provided by this extension.
@@ -255,7 +309,21 @@ class SomeBlocks {
      * @returns {string} a string which includes the block argument value.
      */
     myReporter (args) {
-        return `${args.MY_ARG} is my argument`;
+        // This message contains ICU placeholders, not Scratch placeholders
+        const message = intlDefineMessage({
+            id: 'myReporter.result',
+            defaultMessage: 'Letter {LETTER_NUM} of {TEXT} is {LETTER}.',
+            description: 'The text template for the "myReporter" block result'
+        });
+
+        // Note: this implementation is not Unicode-clean; it's just here as an example.
+        const result = args.TEXT.charAt(args.LETTER_NUM);
+
+        return message.format({
+            LETTER_NUM: args.LETTER_NUM,
+            TEXT: args.TEXT,
+            LETTER: result
+        });
     }
 }
 ```
