@@ -327,3 +327,23 @@ class SomeBlocks {
     }
 }
 ```
+
+# Extension initialization
+
+Each extension in Scratch 3.0 is sandboxed in its own [web worker](https://html.spec.whatwg.org/multipage/workers.html) along with a small amount of support code. Below is a rough depiction of the sequence of events between the request to load an extension and that extension being ready to run blocks. For the sake of this example, assume `ext1.js` is an extension file.
+
+| Main thread | | Extension worker |
+| - | - | - |
+| User requests to load an extension | | |
+| GUI asks extension manager to load `ext1.js` | | |
+| Extension manager makes a note: load `ext1.js` | | |
+| Extension manager starts a new worker | -> | |
+| | | Extension worker loads support code |
+| Central dispatch handshakes with new extension worker | -> | |
+| | | Worker dispatch system returns handshake |
+| | <- | Extension worker asks to be allocated an extension |
+| Extension manager allocates ID 0 & `ext1.js` to the extension worker | -> | |
+| | | Extension worker loads `ext1.js` |
+| | <- | Extension worker registers service `extension0` with dispatch system |
+
+TBD: when the VM attempts to call the implementation of a block provided by this instance of `ext1.js` we need to make sure that turns into a call to a method on the `extension0` service. I don't think that'll be too difficult but the details aren't yet clear.
