@@ -336,13 +336,13 @@ Each extension in Scratch 3.0 is sandboxed in its own [web worker](https://html.
 | - | - | - |
 | User requests to load an extension | | |
 | GUI asks extension manager to load `ext1.js` | | |
-| Extension manager makes a note: load `ext1.js` | | |
+| Extension manager puts `ext1.js` into the extension-load queue | | |
 | Extension manager starts a new worker | -> | |
 | | | Extension worker loads support code |
 | Central dispatch handshakes with new extension worker | -> | |
 | | | Worker dispatch system returns handshake |
 | | <- | Extension worker asks to be allocated an extension |
-| Extension manager allocates ID 0 & `ext1.js` to the extension worker | -> | |
+| Extension manager allocates the next ID (say, `0`) and the next extension in the queue (`ext1.js`) to the extension worker as one composite action | -> | |
 | | | Extension worker loads `ext1.js` |
 | | <- | Extension worker registers service `extension0` with dispatch system |
 
