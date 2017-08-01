@@ -102,7 +102,7 @@ We can extend the current Scratch 3.0 implementation with metadata similar to th
 Goals to keep in mind:
 - It should be possible to run the blocks in a worker.
 - It should be possible to translate the blocks' text.
-- We may want to use the [ICU message format](http://userguide.icu-project.org/formatparse/messages#TOC-MessageFormat) for a few reasons:
+- We may want to use the [ICU message format](https://formatjs.io/guides/message-syntax/) for a few reasons:
   1. The format used by Scratch 2.0 blocks doesn't support rearranging arguments as needed by target grammar.
   2. The ICU message format is very flexible and likely supports everything we need.
   3. Some parts of Scratch are starting to use `react-intl`, which uses the ICU message format.
