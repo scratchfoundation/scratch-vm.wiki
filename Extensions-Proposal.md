@@ -236,7 +236,7 @@ SomeBlocks.prototype.getInfo = function () {
                 },
 
                 // Required: the function implementing this block.
-                func: this.myReporter,
+                func: 'myReporter',
 
                 // Optional: list of target types for which this block should appear.
                 // If absent, assume it applies to all builtin targets -- that is:
@@ -273,7 +273,7 @@ SomeBlocks.prototype.getInfo = function () {
 
             // Dynamic menu: returns an array as above.
             // Called each time the menu is opened.
-            menuB: this.getItemsForMenuB
+            menuB: 'getItemsForMenuB'
         },
 
         // Optional: translations
