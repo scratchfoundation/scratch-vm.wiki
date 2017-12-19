@@ -147,10 +147,17 @@ SomeBlocks.prototype.getInfo = function () {
             translationHint: 'Extension name'
         }),
 
-        // Optional: URI for an icon for this extension. Data URI OK.
-        // If not present, use a generic icon.
+        // Optional: URI for a block icon, to display at the edge of each block for this extension. 
+        // Data URI OK.
         // TODO: what file types are OK? All web images? Just PNG?
-        iconURI: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAFCAAAAACyOJm3AAAAFklEQVQYV2P4DwMMEMgAI/+DEUIMBgAEWB7i7uidhAAAAABJRU5ErkJggg==',
+        blockIconURI: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAFCAAAAACyOJm3AAAAFklEQVQYV2P4DwMMEMgAI/+DEUIMBgAEWB7i7uidhAAAAABJRU5ErkJggg==',
+
+        // Optional: URI for an icon to be displayed in the blocks category menu.
+        // If not present, the menu will display the block icon, if one is present.
+        // Otherwise, the category menu shows its default filled circle.
+        // Data URI OK.
+        // TODO: what file types are OK? All web images? Just PNG?
+        menuIconURI: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAFCAAAAACyOJm3AAAAFklEQVQYV2P4DwMMEMgAI/+DEUIMBgAEWB7i7uidhAAAAABJRU5ErkJggg==',
 
         // Optional: Link to documentation content for this extension.
         // If not present, offer no link.
