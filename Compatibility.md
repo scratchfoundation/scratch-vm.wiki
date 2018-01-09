@@ -24,3 +24,5 @@ Scratch 2.0 allows for sprites to occlude monitors as they are treated as part o
 
 ### "current ()" block has only one monitor
 In Scratch 2.0, it was possible to have monitors for "current second," "current minute," "current hour" etc. simultaneously. In Scratch 3.0, there is only one monitor for the "current ()" block, and it shows whatever the dropdown is set to at the time.
+
+Reference: https://github.com/LLK/scratch-gui/issues/1218
