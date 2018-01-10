@@ -1,3 +1,5 @@
+_There is a special build specifically for testing projects in 2.0 vs. 3.0: add `/compatibility-testing.html`. You can add `#<project-id>` to the end to load up a specific project (it must be shared, however). You may also have to specifically whitelist the domain in your flash settings to get the Scratch 2.0 player to load._
+
 ### Consistent type coercion when modifying variables
 In Scratch 2.0 if you `set [var] to [var + 1]` and the variable contains a string, you get `1`. If you `change [var] by [1]` when the variable contains a string, you get `NaN`. In 3.0 both now have the same behavior and return `1`.
 
