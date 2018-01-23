@@ -28,3 +28,8 @@ Scratch 2.0 allows for sprites to occlude monitors as they are treated as part o
 In Scratch 2.0, it was possible to have monitors for "current second," "current minute," "current hour" etc. simultaneously. In Scratch 3.0, there is only one monitor for the "current ()" block, and it shows whatever the dropdown is set to at the time.
 
 Reference: https://github.com/LLK/scratch-gui/issues/1218
+
+### Clones can start playing a sound already being played by another clone
+If you have a sprite with the sound "happy song", and you run "forever [start sound happy song]", it will restart the sound every frame, creating a stuttering sound. This is true in both 2.0 and 3.0. However, in 3.0, if you create a bunch of clones, and run "when I start as a clone [start happy song]", the clones will all separately start their own copy of the song. Pro: you can make music using clones that play a sound with different audio effect settings (pitch, pan, volume). Con: you get a loud sound instead of a stuttering sound if you make a lot of clones that play a sound simultaneously.   
+
+Reference: https://github.com/LLK/scratch-vm/pull/891
