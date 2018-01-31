@@ -33,4 +33,5 @@ Reference: https://github.com/LLK/scratch-gui/issues/1218
 If you have a sprite with the sound "happy song", and you run "forever [start sound happy song]", it will restart the sound every frame, creating a stuttering sound. This is true in both 2.0 and 3.0. However, in 3.0, if you create a bunch of clones, and run "when I start as a clone [start happy song]", the clones will all separately start their own copy of the song. Pro: you can make music using clones that play a sound with different audio effect settings (pitch, pan, volume). Con: you get a loud sound instead of a stuttering sound if you make a lot of clones that play a sound simultaneously.   
 
 Issue: https://github.com/LLK/scratch-vm/issues/919
+
 PR: https://github.com/LLK/scratch-vm/pull/891
