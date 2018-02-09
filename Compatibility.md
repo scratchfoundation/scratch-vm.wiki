@@ -35,3 +35,13 @@ If you have a sprite with the sound "happy song", and you run "forever [start so
 Issue: https://github.com/LLK/scratch-vm/issues/919
 
 PR: https://github.com/LLK/scratch-vm/pull/891
+
+### Broadcast Messages
+Unused broadcast messages are removed whenever the current workspace or the toolbar gets updated (e.g. switching between the Blocks/Sound/Costume editors, switching sprites, adding a new variable or list). This is slightly different from Scratch 2.0 behavior, in which switching to a different block category can also trigger the auto-deletion behavior.
+
+Broadcast messages will not default to an empty message name when a plugged-in input gets unplugged. In Scratch 2.0, if you plug in a `(join (hello ) (world))` block into the input of a `(broadcast (my message))` block, the `my message` gets deleted as a message name. Unplugging the `(join (hello ) (world))` block reveals an empty message name which can be used as a real message. The user cannot explicitly create an empty message like this in any other way. In Scratch 3.0, plugging in a block into the input of a broadcast block does not delete the message underneath it and this message does not get auto-deleted.
+
+When importing a Scratch 2.0 project that uses an empty message name into Scratch 3.0, the empty message name gets translated into a fresh message name of the format `message#` where # is an integer greater than 0 such that `message#` does not already exist.
+
+Issue: https://github.com/LLK/scratch-blocks/issues/1290
+PR: https://github.com/LLK/scratch-blocks/pull/1302
