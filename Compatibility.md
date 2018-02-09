@@ -46,3 +46,9 @@ When importing a Scratch 2.0 project that uses an empty message name into Scratc
 Issue: https://github.com/LLK/scratch-blocks/issues/1290
 
 PR: https://github.com/LLK/scratch-blocks/pull/1302
+
+### Variables and lists can share names
+In Scratch 2.0, attempting to create a list with the same name as a variable (or vice-versa) triggers a pop up that says "That name is already in use." In Scratch 3.0, variables and lists are allowed to share names.
+
+### Lists can be renamed
+In Scratch 2.0, only variables could be renamed. In Scratch 3.0, both lists and variables can be renamed.
