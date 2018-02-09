@@ -44,4 +44,5 @@ Broadcast messages will not default to an empty message name when a plugged-in i
 When importing a Scratch 2.0 project that uses an empty message name into Scratch 3.0, the empty message name gets translated into a fresh message name of the format `message#` where # is an integer greater than 0 such that `message#` does not already exist.
 
 Issue: https://github.com/LLK/scratch-blocks/issues/1290
+
 PR: https://github.com/LLK/scratch-blocks/pull/1302
