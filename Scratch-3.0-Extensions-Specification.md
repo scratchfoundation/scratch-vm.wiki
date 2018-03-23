@@ -20,18 +20,18 @@ SomeBlocks.prototype.getInfo = function () {
 
         // Optional: the human-readable name of this extension as string.
         // This and any other string to be displayed in the Scratch UI may either be
-        // a string or a call to `intlDefineMessage`; a plain string will not be
-        // translated whereas a call to `intlDefineMessage` will connect the string
-        // to the translation map (see below). The `intlDefineMessage` call is
-        // similar to `defineMessages` from `react-intl` in form, but will actually
+        // a string or a call to `formatMessage`; a plain string will not be
+        // translated whereas a call to `formatMessage` will connect the string
+        // to the translation map (see below). The `formatMessage` call is
+        // similar to `formatMessage` from `react-intl` in form, but will actually
         // call some extension support code to do its magic. For example, we will
         // internally namespace the messages such that two extensions could have
         // messages with the same ID without colliding.
         // See also: https://github.com/yahoo/react-intl/wiki/API#definemessages
-        name: intlDefineMessage({
+        name: formatMessage({
             id: 'extensionName',
             defaultMessage: 'Some Blocks',
-            translationHint: 'Extension name'
+            description: 'Extension name'
         }),
 
         // Optional: URI for a block icon, to display at the edge of each block for this extension. 
@@ -95,10 +95,10 @@ SomeBlocks.prototype.getInfo = function () {
                 // Required: the human-readable text on this block, including argument
                 // placeholders. Argument placeholders should be in [MACRO_CASE] and
                 // must be [ENCLOSED_WITHIN_SQUARE_BRACKETS].
-                text: intlDefineMessage({
+                text: formatMessage({
                     id: 'myReporter',
                     defaultMessage: 'letter [LETTER_NUM] of [TEXT]',
-                    translationHint: 'Label on the "myReporter" block'
+                    description: 'Label on the "myReporter" block'
                 }),
 
                 // Required: describe each argument.
@@ -121,10 +121,10 @@ SomeBlocks.prototype.getInfo = function () {
                         type: 'string',
 
                             // Optional: the default value of the argument
-                        default: intlDefineMessage({
+                        default: formatMessage({
                             id: 'myReporter.TEXT_default',
                             defaultMessage: 'text',
-                            translationHint: 'Default for "TEXT" argument of "myReporter"'
+                            description: 'Default for "TEXT" argument of "myReporter"'
                         })
                     }
                 },
@@ -153,10 +153,10 @@ SomeBlocks.prototype.getInfo = function () {
 
                     // Optional: the human-readable label for this item.
                     // Use `value` as the text if this is absent.
-                    text: intlDefineMessage({
+                    text: formatMessage({
                         id: 'menuA_item1',
                         defaultMessage: 'Item One',
-                        translationHint: 'Label for item 1 of menu A'
+                        description: 'Label for item 1 of menu A'
                     })
                 },
 
@@ -205,7 +205,7 @@ SomeBlocks.prototype.getInfo = function () {
  */
 SomeBlocks.prototype.myReporter = function (args) {
     // This message contains ICU placeholders, not Scratch placeholders
-    const message = intlDefineMessage({
+    const message = formatMessage({
         id: 'myReporter.result',
         defaultMessage: 'Letter {LETTER_NUM} of {TEXT} is {LETTER}.',
         description: 'The text template for the "myReporter" block result'
