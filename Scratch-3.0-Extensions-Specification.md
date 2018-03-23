@@ -27,7 +27,7 @@ SomeBlocks.prototype.getInfo = function () {
         // call some extension support code to do its magic. For example, we will
         // internally namespace the messages such that two extensions could have
         // messages with the same ID without colliding.
-        // See also: https://github.com/yahoo/react-intl/wiki/API#definemessages
+        // See also: https://github.com/yahoo/react-intl/wiki/API#formatmessage
         name: formatMessage({
             id: 'extensionName',
             defaultMessage: 'Some Blocks',
