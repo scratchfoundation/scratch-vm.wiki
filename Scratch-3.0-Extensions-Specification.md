@@ -34,8 +34,8 @@ SomeBlocks.prototype.getInfo = function () {
             description: 'Extension name'
         }),
 
-        // Optional: URI for a block icon, to display at the edge of each block for this extension. 
-        // Data URI OK.
+        // Optional: URI for a block icon, to display at the edge of each block for this
+        // extension. Data URI OK.
         // TODO: what file types are OK? All web images? Just PNG?
         blockIconURI: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAFCAAAAACyOJm3AAAAFklEQVQYV2P4DwMMEMgAI/+DEUIMBgAEWB7i7uidhAAAAABJRU5ErkJggg==',
 
@@ -81,6 +81,12 @@ SomeBlocks.prototype.getInfo = function () {
                 // branch count of 2.
                 // TODO: should we support dynamic branch count for "switch"-likes?
                 branchCount: 0,
+
+                // Optional (default false) for conditional blocks, ignored for others:
+                // true if the block should run again ("loop") after a child branch
+                // finishes. The block will not run again if the block function indicates
+                // that no branch should run.
+                isLoop: false,
 
                 // Optional, default false: whether or not this block ends a stack.
                 // The "forever" and "stop all" blocks would specify true here.
