@@ -63,16 +63,13 @@ SomeBlocks.prototype.getInfo = function () {
                 // 'reporter' - returns a value, like "direction"
                 // 'Boolean' - same as 'reporter' but returns a Boolean value
                 // 'hat' - starts a stack if its value is truthy
-                // 'conditional' - control flow, like "if {}" or "repeat {}"
-                // A 'conditional' block may return the one-based index of a branch
-                // to run, or it may return zero/falsy to run no branch. Each time a
-                // child branch finishes, the block is called again. This is only a
-                // slight change to the current model for control flow blocks, and is
-                // also compatible with returning true/false for an "if" or "repeat"
-                // block.
-                // TODO: Consider Blockly-like nextStatement, previousStatement, and
-                // output attributes as an alternative. Those are more flexible, but
-                // allow bad combinations.
+                // 'conditional' - control flow, like "if {}" or "if {} else {}"
+                // A 'conditional' block may return the one-based index of a branch to
+                // run, or it may return zero/falsy to run no branch.
+                // 'loop' - control flow, like "repeat {} {}" or "forever {}"
+                // A 'loop' block is like a conditional block with two differences:
+                // - the block is assumed to have exactly one child branch, and
+                // - each time a child branch finishes, the loop block is called again.
                 blockType: 'reporter',
 
                 // Required for conditional blocks, ignored for others: the number of
@@ -81,12 +78,6 @@ SomeBlocks.prototype.getInfo = function () {
                 // branch count of 2.
                 // TODO: should we support dynamic branch count for "switch"-likes?
                 branchCount: 0,
-
-                // Optional (default false) for conditional blocks, ignored for others:
-                // true if the block should run again ("loop") after a child branch
-                // finishes. The block will not run again if the block function indicates
-                // that no branch should run.
-                isLoop: false,
 
                 // Optional, default false: whether or not this block ends a stack.
                 // The "forever" and "stop all" blocks would specify true here.
