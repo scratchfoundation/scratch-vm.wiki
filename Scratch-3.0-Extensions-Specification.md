@@ -99,7 +99,11 @@ SomeBlocks.prototype.getInfo = function () {
                 }),
 
                 // Required: describe each argument.
-                // Note that this is an array: the order of arguments will be used
+                // Argument order may change during translation, so arguments are
+                // identified by their placeholder name. In those situations where
+                // arguments must be ordered or assigned an ordinal, such as interaction
+                // with Scratch Blocks, arguments are ordered as they are in the default
+                // translation (probably English).
                 arguments: {
                     // Required: the ID of the argument, which will be the name in the
                     // args object passed to the implementation function.
