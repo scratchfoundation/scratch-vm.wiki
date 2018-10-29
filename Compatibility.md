@@ -52,3 +52,12 @@ In Scratch 2.0, attempting to create a list with the same name as a variable (or
 
 ### Lists can be renamed
 In Scratch 2.0, only variables could be renamed. In Scratch 3.0, both lists and variables can be renamed.
+
+
+### Backdrops named 'previous backdrop' and 'next backdrop' can be switched to via blocks (HT @joker314)
+
+In Scratch 2.0, `switch backdrop to [next backdrop]` would switch to the backdrop sequentially following the current backdrop, even if there was a backdrop named "next backdrop". The same behavior is seen in "previous backdrop".
+
+This differed from the behavior of the `switch costume` block, which would not perform the block input's special function if there was a costume with the corresponding name.
+
+To make the blocks more intuitive, the `switch backdrop` block now uses the `switch costume` behavior.
