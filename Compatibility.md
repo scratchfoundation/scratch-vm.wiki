@@ -8,6 +8,11 @@ In Scratch 2.0 if you `delete [1.5] of [list]` it will delete the item at index 
 
 Reference: https://github.com/LLK/scratch-vm/issues/202
 
+### List Item Limit
+Lists now have a limit of 200,000 items.
+
+Reference: https://github.com/LLK/scratch-vm#1031 [and corresponding comment about the new list limit](https://github.com/LLK/scratch-vm/pull/1031#issuecomment-379755753)
+
 ### Keyboard input capturing
 All keys are captured by Scratch 2.0 when it has focus, so if you use browser keyboard shortcuts e.g. `Cmd`-`Opt`-`J`, the browser does not respond to them. In 3.0, special keys are allowed to propagate so the browser keyboard shortcuts work while Scratch has focus. Scratch 3.0 will continue to register these keys, so `when any key pressed` blocks will trigger at the same time as the browser shortcut activates.
 
