@@ -138,7 +138,7 @@ SomeBlocks.prototype.getInfo = function () {
                 // ['sprite', 'stage']
                 filter: ['someBlocks.wedo2', 'sprite', 'stage']
             },
-            '---', // Insert a separation between groups of blocks (currently rendered as a larger space)
+            '---', // Insert a separation between groups of blocks (shows as a larger space)
             {
                 // Another block...
             }
