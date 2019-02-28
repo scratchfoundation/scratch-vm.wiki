@@ -54,3 +54,9 @@ In Scratch 2.0, `switch backdrop to [next backdrop]` would switch to the backdro
 This differed from the behavior of the `switch costume` block, which would not perform the block input's special function if there was a costume with the corresponding name.
 
 To make the blocks more intuitive, the `switch backdrop` block now uses the `switch costume` behavior.
+
+### Set and change volume blocks now yield
+
+In Scratch 2.0, the `set volume` and `change volume` blocks did not yield. 
+
+In 3.0, these blocks now yield for a tick. One reason for this change is to make it consistent with the new `set pitch effect` and `change pitch effect` blocks, which are themselves consistent with the graphic effects blocks, all of which yield for a tick. You can make a loop in Scratch containing a "change by" block of any of these types, and see the effect happening over time- if they did not yield, it would be instantaneous, rather than an animation. So, for example, to make the sound fade out over a few seconds, you can now use `repeat 100 / change volume by -1`.  
